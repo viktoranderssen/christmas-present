@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07140f" />
+  <title>For Mel ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f7f2e7;
+      background:
+        radial-gradient(circle at 50% 110%, rgba(153, 104, 42, 0.24), transparent 35%),
+        radial-gradient(circle at 50% -15%, rgba(26, 92, 64, 0.24), transparent 35%),
+        linear-gradient(160deg, #07140f 0%, #0b1f17 48%, #07110d 100%);
+    }
+
+    .stars,
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.7) 1px, transparent 1px),
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,.5) 1px, transparent 1px),
+        radial-gradient(circle at 25% 70%, rgba(255,255,255,.45) 1px, transparent 1px),
+        radial-gradient(circle at 70% 80%, rgba(255,255,255,.5) 1px, transparent 1px);
+      background-size: 190px 190px, 240px 240px, 280px 280px, 330px 330px;
+      opacity: .45;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      z-index: 1;
+      color: rgba(255,255,255,.75);
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.15;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 20px;
+    }
+
+    .card {
+      width: min(720px, 100%);
+      padding: 52px 34px;
+      text-align: center;
+      border: 1px solid rgba(216, 177, 102, .25);
+      border-radius: 28px;
+      background: rgba(5, 18, 13, .58);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .small-title {
+      margin-bottom: 14px;
+      color: #d8b166;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(42px, 9vw, 74px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 400;
+    }
+
+    .subtitle {
+      margin: 0 auto 38px;
+      max-width: 510px;
+      color: rgba(247,242,231,.74);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 auto 35px;
+    }
+
+    .time-box {
+      padding: 21px 8px;
+      border: 1px solid rgba(216,177,102,.20);
+      border-radius: 15px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .number {
+      display: block;
+      color: #f4d99c;
+      font-family: Arial, sans-serif;
+      font-size: clamp(27px, 6vw, 42px);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 8px;
+      color: rgba(247,242,231,.5);
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .date {
+      color: #d8b166;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+    }
+
+    .heart {
+      display: block;
+      margin-top: 26px;
+      color: #b94b54;
+      font-size: 22px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      appearance: none;
+      min-width: 180px;
+      margin-top: 16px;
+      padding: 15px 28px;
+      border: 1px solid #d8b166;
+      border-radius: 50px;
+      color: #07140f;
+      background: #d8b166;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    button:hover {
+      background: #f0cf89;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(216,177,102,.2);
+    }
+
+    .riddle-number {
+      margin-bottom: 16px;
+      color: #d8b166;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .riddle-text {
+      max-width: 520px;
+      margin: 0 auto 30px;
+      font-size: clamp(24px, 5vw, 33px);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .answer-area {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: min(440px, 100%);
+      margin: auto;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 18px;
+      outline: none;
+      border: 1px solid rgba(216,177,102,.35);
+      border-radius: 50px;
+      color: white;
+      background: rgba(255,255,255,.05);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    input:focus {
+      border-color: #d8b166;
+    }
+
+    .submit-answer {
+      min-width: auto;
+      margin: 0;
+      padding-inline: 24px;
+    }
+
+    .feedback {
+      min-height: 22px;
+      margin-top: 18px;
+      color: #d8b166;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 36px;
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+    }
+
+    .progress-dot.complete {
+      background: #d8b166;
+      box-shadow: 0 0 12px rgba(216,177,102,.4);
+    }
+
+    .code {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 35px 0;
+    }
+
+    .digit {
+      width: clamp(57px, 15vw, 82px);
+      padding: 18px 0;
+      border: 1px solid rgba(216,177,102,.38);
+      border-radius: 14px;
+      color: #f4d99c;
+      background: rgba(216,177,102,.06);
+      font-family: Arial, sans-serif;
+      font-size: clamp(34px, 8vw, 52px);
+    }
+
+    .final-message {
+      margin-top: 20px;
+      font-size: clamp(25px, 6vw, 38px);
+    }
+
+    .test-note {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 10;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: rgba(255,255,255,.5);
+      background: rgba(0,0,0,.25);
+      font: 10px Arial, sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 42px 18px;
+        border-radius: 22px;
+      }
+
+      .countdown {
+        gap: 6px;
+      }
+
+      .time-box {
+        padding: 17px 3px;
+      }
+
+      .answer-area {
+        flex-direction: column;
+      }
+
+      .submit-answer {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div id="snow"></div>
+
+  <main class="page">
+
+    <!-- COUNTDOWN SCREEN -->
+    <section class="card" id="countdownScreen">
+      <div class="small-title">For Mel</div>
+
+      <h1>Something is waiting for you.</h1>
+
+      <p class="subtitle">
+        Not yet. Some things are worth waiting for.
+      </p>
+
+      <div class="countdown">
+        <div class="time-box">
+          <span class="number" id="days">00</span>
+          <span class="label">Days</span>
+        </div>
+
+        <div class="time-box">
+          <span class="number" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+
+        <div class="time-box">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+
+        <div class="time-box">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="date">24 DECEMBER · 14:00 · BERLIN</p>
+
+      <span class="heart">♥</span>
+    </section>
+
+
+    <!-- CHRISTMAS / START SCREEN -->
+    <section class="card hidden" id="startScreen">
+      <div class="small-title">24 December</div>
+
+      <h1>Merry Christmas, Mel ❤️</h1>
+
+      <p class="subtitle">
+        Your present is waiting for you, but there's one small problem.
+        It's locked.
+        <br><br>
+        Four riddles stand between you and the code.
+      </p>
+
+      <button onclick="startRiddles()">Begin</button>
+    </section>
+
+
+    <!-- RIDDLE SCREEN -->
+    <section class="card hidden" id="riddleScreen">
+      <div class="riddle-number" id="riddleNumber">Riddle 1 of 4</div>
+
+      <div class="riddle-text" id="riddleText"></div>
+
+      <div class="answer-area">
+        <input
+          id="answerInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Your answer..."
+        />
+        <button class="submit-answer" onclick="checkAnswer()">Unlock</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="progress">
+        <div class="progress-dot" id="dot0"></div>
+        <div class="progress-dot" id="dot1"></div>
+        <div class="progress-dot" id="dot2"></div>
+        <div class="progress-dot" id="dot3"></div>
+      </div>
+    </section>
+
+
+    <!-- FINAL SCREEN -->
+    <section class="card hidden" id="finalScreen">
+      <div class="small-title">You did it</div>
+
+      <h1>The code is</h1>
+
+      <div class="code">
+        <div class="digit">4</div>
+        <div class="digit">4</div>
+        <div class="digit">0</div>
+        <div class="digit">0</div>
+      </div>
+
+      <div class="final-message">
+        Go find your present ❤️
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+    /*
+    ============================================================
+    CHRISTMAS UNLOCK TIME
+    ============================================================
+
+    24 December 2026 at 14:00 in Berlin.
+
+    Berlin is UTC+1 on 24 December (CET), therefore:
+    14:00 Berlin = 13:00 UTC.
+    */
+
+    const unlockTime = new Date("2026-12-24T13:00:00Z").getTime();
+
+
+    /*
+    ============================================================
+    TEMPORARY RIDDLES
+
+    We will replace these later with the real personal riddles.
+
+    Change:
+      question: "..."
+      answers: ["..."]
+
+    Multiple accepted answers can be added if needed.
+    ============================================================
+    */
+
+    const riddles = [
+      {
+        question: "RIDDLE 1 PLACEHOLDER — Our first riddle will go here.",
+        answers: ["test1"]
+      },
+      {
+        question: "RIDDLE 2 PLACEHOLDER — Our second riddle will go here.",
+        answers: ["test2"]
+      },
+      {
+        question: "RIDDLE 3 PLACEHOLDER — Our third riddle will go here.",
+        answers: ["test3"]
+      },
+      {
+        question: "RIDDLE 4 PLACEHOLDER — Our final riddle will go here.",
+        answers: ["test4"]
+      }
+    ];
+
+
+    let currentRiddle = 0;
+
+    const countdownScreen = document.getElementById("countdownScreen");
+    const startScreen = document.getElementById("startScreen");
+    const riddleScreen = document.getElementById("riddleScreen");
+    const finalScreen = document.getElementById("finalScreen");
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    const riddleNumber = document.getElementById("riddleNumber");
+    const riddleText = document.getElementById("riddleText");
+    const answerInput = document.getElementById("answerInput");
+    const feedback = document.getElementById("feedback");
+
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = unlockTime - now;
+
+      if (distance <= 0) {
+        countdownScreen.classList.add("hidden");
+        startScreen.classList.remove("hidden");
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+      );
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+      );
+      const seconds = Math.floor(
+        (distance % (1000 * 60)) /
+        1000
+      );
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+
+    function startRiddles() {
+      startScreen.classList.add("hidden");
+      riddleScreen.classList.remove("hidden");
+      currentRiddle = 0;
+      showRiddle();
+    }
+
+
+    function showRiddle() {
+      riddleNumber.textContent =
+        `Riddle ${currentRiddle + 1} of ${riddles.length}`;
+
+      riddleText.textContent =
+        riddles[currentRiddle].question;
+
+      answerInput.value = "";
+      feedback.textContent = "";
+      answerInput.focus();
+
+      updateProgress();
+    }
+
+
+    function normalizeAnswer(text) {
+      return text
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+
+    function checkAnswer() {
+      const submittedAnswer = normalizeAnswer(answerInput.value);
+
+      const acceptedAnswers =
+        riddles[currentRiddle].answers.map(normalizeAnswer);
+
+      if (acceptedAnswers.includes(submittedAnswer)) {
+
+        feedback.textContent = "Correct ♥";
+
+        document
+          .getElementById(`dot${currentRiddle}`)
+          .classList.add("complete");
+
+        setTimeout(() => {
+          currentRiddle++;
+
+          if (currentRiddle >= riddles.length) {
+            showFinalCode();
+          } else {
+            showRiddle();
+          }
+        }, 700);
+
+      } else {
+        feedback.textContent = "Not quite. Try again.";
+      }
+    }
+
+
+    function updateProgress() {
+      for (let i = 0; i < riddles.length; i++) {
+        const dot = document.getElementById(`dot${i}`);
+
+        if (i < currentRiddle) {
+          dot.classList.add("complete");
+        } else {
+          dot.classList.remove("complete");
+        }
+      }
+    }
+
+
+    function showFinalCode() {
+      riddleScreen.classList.add("hidden");
+      finalScreen.classList.remove("hidden");
+    }
+
+
+    /*
+    Allow Enter to submit an answer.
+    */
+
+    answerInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        checkAnswer();
+      }
+    });
+
+
+    /*
+    Small decorative snowfall.
+    */
+
+    function createSnowflake() {
+      const snowflake = document.createElement("div");
+
+      snowflake.className = "snowflake";
+      snowflake.textContent = "•";
+
+      snowflake.style.left =
+        Math.random() * 100 + "vw";
+
+      snowflake.style.fontSize =
+        (Math.random() * 10 + 7) + "px";
+
+      snowflake.style.opacity =
+        Math.random() * 0.5 + 0.2;
+
+      snowflake.style.animationDuration =
+        (Math.random() * 8 + 8) + "s";
+
+      document.body.appendChild(snowflake);
+
+      setTimeout(() => {
+        snowflake.remove();
+      }, 17000);
+    }
+
+
+    setInterval(createSnowflake, 450);
+    setInterval(updateCountdown, 1000);
+
+    updateCountdown();
+  </script>
+</body>
+</html>
