@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07141d">
 
-  <title>For Mel ❤️</title>
+  <title>For Mel, meu amor ❤️ </title>
 
   <style>
     :root {
@@ -300,17 +300,16 @@
 
       <div class="rule"></div>
 
-      <p class="riddle">I am not the thought, but the instant it lands.
-I arrive without footsteps and vanish if planned.
+      <p class="riddle">Three from the north made paper breathe,
+then asked the world to follow their lead.
+They hunted both high and low for a sign,
+while one of the three caught an earlier heart than mine.
 
-I begin with the breath before speech can appear,
-and end with the same breath reflected back near.
+Their name is the sound when the hidden turns clear,
+a spark of discovery suddenly heard.
+But the name is not what you must enter here:
 
-Three letters contain me. Read forward or flee;
-turn me around and I still remain me.
-
-I am spoken when darkness suddenly makes sense.
-What am I?</p>
+What kind of word is their name?</p>
 
       <div class="input-row">
         <input
@@ -515,9 +514,9 @@ all finite endings we could choose?`,
       const message =
         document.getElementById("gateMessage");
 
-      if (normalise(input.value) === "aha") {
+      if (normalise(input.value) === "interjection") {
         message.textContent =
-          "Aha. Now it begins.";
+          "Correct. A-ha was the key, and aha is an interjection. Now it begins.";
 
         message.className =
           "message success";
@@ -528,7 +527,7 @@ all finite endings we could choose?`,
         }, 650);
       } else {
         message.textContent =
-          "Not the word. Read what it does, how it sounds, and how it mirrors.";
+          "Not quite. First find the trio, then classify their name as a word.";
 
         message.className =
           "message";
