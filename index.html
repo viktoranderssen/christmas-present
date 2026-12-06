@@ -1,326 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07140f" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07141d">
   <title>For Mel ❤️</title>
 
   <style>
+    :root {
+      --night: #07141d;
+      --night2: #102936;
+      --cream: #fff8e7;
+      --gold: #e4bd70;
+      --rose: #d98993;
+      --muted: #b9c9ce;
+      --glass: rgba(7, 20, 29, 0.72);
+      --line: rgba(228, 189, 112, 0.25);
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--night);
     }
 
     body {
+      margin: 0;
       min-height: 100vh;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      color: var(--cream);
       font-family: Georgia, "Times New Roman", serif;
-      color: #f7f2e7;
       background:
-        radial-gradient(circle at 50% 110%, rgba(153, 104, 42, 0.24), transparent 35%),
-        radial-gradient(circle at 50% -15%, rgba(26, 92, 64, 0.24), transparent 35%),
-        linear-gradient(160deg, #07140f 0%, #0b1f17 48%, #07110d 100%);
+        radial-gradient(
+          circle at 50% 15%,
+          rgba(86, 137, 150, 0.22),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 15% 80%,
+          rgba(217, 137, 147, 0.12),
+          transparent 24%
+        ),
+        linear-gradient(
+          160deg,
+          var(--night2),
+          var(--night) 58%,
+          #030a0f
+        );
+      overflow-x: hidden;
     }
 
-    .stars,
-    .snow {
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-    }
-
-    .stars {
+      opacity: 0.5;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(255,255,255,.7) 1px, transparent 1px),
-        radial-gradient(circle at 80% 25%, rgba(255,255,255,.5) 1px, transparent 1px),
-        radial-gradient(circle at 25% 70%, rgba(255,255,255,.45) 1px, transparent 1px),
-        radial-gradient(circle at 70% 80%, rgba(255,255,255,.5) 1px, transparent 1px);
-      background-size: 190px 190px, 240px 240px, 280px 280px, 330px 330px;
-      opacity: .45;
+        radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.62) 0 1px,
+          transparent 1.4px
+        ),
+        radial-gradient(
+          circle,
+          rgba(228, 189, 112, 0.34) 0 1px,
+          transparent 1.4px
+        );
+      background-size: 67px 67px, 103px 103px;
+      background-position: 0 0, 27px 19px;
     }
 
-    .snowflake {
-      position: fixed;
-      top: -20px;
-      z-index: 1;
-      color: rgba(255,255,255,.75);
-      user-select: none;
-      pointer-events: none;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0.15;
-      }
-    }
-
-    .page {
+    main {
+      width: min(92%, 760px);
+      margin: auto;
+      padding: 48px 0 70px;
       position: relative;
-      z-index: 2;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 28px 20px;
     }
 
     .card {
-      width: min(720px, 100%);
-      padding: 52px 34px;
-      text-align: center;
-      border: 1px solid rgba(216, 177, 102, .25);
-      border-radius: 28px;
-      background: rgba(5, 18, 13, .58);
-      box-shadow:
-        0 30px 80px rgba(0,0,0,.35),
-        inset 0 1px 0 rgba(255,255,255,.04);
-      backdrop-filter: blur(10px);
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 48px);
+      box-shadow: 0 21px 70px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: rise 0.75s ease both;
     }
 
-    .small-title {
-      margin-bottom: 14px;
-      color: #d8b166;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 6px;
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      font: 600 12px Arial, sans-serif;
       text-transform: uppercase;
     }
 
     h1 {
-      margin-bottom: 14px;
-      font-size: clamp(42px, 9vw, 74px);
+      margin: 0.35em 0 0.25em;
+      font-size: clamp(40px, 9vw, 72px);
       font-weight: 400;
       line-height: 1;
     }
 
     h2 {
-      margin-bottom: 18px;
-      font-size: clamp(32px, 7vw, 52px);
+      margin: 0.35em 0 0.6em;
+      font-size: clamp(28px, 6vw, 42px);
       font-weight: 400;
     }
 
-    .subtitle {
-      margin: 0 auto 38px;
-      max-width: 510px;
-      color: rgba(247,242,231,.74);
-      font-family: Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
+    p {
+      font-size: clamp(17px, 3.8vw, 20px);
+      line-height: 1.72;
     }
 
-    .countdown {
+    .intro {
+      color: var(--muted);
+    }
+
+    .riddle {
+      white-space: pre-line;
+      line-height: 1.85;
+      font-size: clamp(18px, 4vw, 21px);
+    }
+
+    .rule {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--line),
+        transparent
+      );
+      margin: 28px 0;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--cream);
+      font: 17px Arial, sans-serif;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(228, 189, 112, 0.12);
+    }
+
+    input::placeholder {
+      color: #8ca0a6;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 15px 20px;
+      cursor: pointer;
+      color: #182026;
+      background: linear-gradient(135deg, #f3d89e, var(--gold));
+      font: 700 14px Arial, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: 0.2s transform, 0.2s filter;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .message {
+      min-height: 24px;
+      margin: 14px 2px 0;
+      color: var(--rose);
+      font: 15px Arial, sans-serif;
+    }
+
+    .success {
+      color: #a9d8bd;
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .dot.done {
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(228, 189, 112, 0.45);
+    }
+
+    .all-riddles {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 0 auto 35px;
+      gap: 15px;
+      margin: 28px 0;
     }
 
-    .time-box {
-      padding: 21px 8px;
-      border: 1px solid rgba(216,177,102,.20);
-      border-radius: 15px;
-      background: rgba(255,255,255,.025);
+    .mini {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
     }
 
-    .number {
-      display: block;
-      color: #f4d99c;
-      font-family: Arial, sans-serif;
-      font-size: clamp(27px, 6vw, 42px);
-      font-weight: 300;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .label {
-      display: block;
-      margin-top: 8px;
-      color: rgba(247,242,231,.5);
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2px;
+    .mini strong {
+      color: var(--gold);
+      font: 700 12px Arial, sans-serif;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .date {
-      color: #d8b166;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      letter-spacing: 1.5px;
+    .mini p {
+      margin: 9px 0 0;
+      font-size: 16px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .code-input {
+      letter-spacing: 0.5em;
+      text-align: center;
+      font-size: 25px;
+      padding-left: calc(16px + 0.5em);
     }
 
     .heart {
-      display: block;
-      margin-top: 26px;
-      color: #b94b54;
-      font-size: 22px;
+      color: var(--rose);
     }
 
     .hidden {
       display: none !important;
     }
 
-    button {
-      appearance: none;
-      min-width: 180px;
-      margin-top: 16px;
-      padding: 15px 28px;
-      border: 1px solid #d8b166;
-      border-radius: 50px;
-      color: #07140f;
-      background: #d8b166;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: .25s ease;
+    .tiny {
+      color: #89a0a7;
+      font: 13px/1.6 Arial, sans-serif;
     }
 
-    button:hover {
-      background: #f0cf89;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(216,177,102,.2);
-    }
+    @media (max-width: 560px) {
+      main {
+        padding: 24px 0 42px;
+      }
 
-    .riddle-number {
-      margin-bottom: 16px;
-      color: #d8b166;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    .riddle-text {
-      max-width: 520px;
-      margin: 0 auto 30px;
-      font-size: clamp(24px, 5vw, 33px);
-      font-style: italic;
-      line-height: 1.45;
-    }
-
-    .answer-area {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      width: min(440px, 100%);
-      margin: auto;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px 18px;
-      outline: none;
-      border: 1px solid rgba(216,177,102,.35);
-      border-radius: 50px;
-      color: white;
-      background: rgba(255,255,255,.05);
-      font-family: Arial, sans-serif;
-      font-size: 16px;
-      text-align: center;
-    }
-
-    input:focus {
-      border-color: #d8b166;
-    }
-
-    .submit-answer {
-      min-width: auto;
-      margin: 0;
-      padding-inline: 24px;
-    }
-
-    .feedback {
-      min-height: 22px;
-      margin-top: 18px;
-      color: #d8b166;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-    }
-
-    .progress {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 36px;
-    }
-
-    .progress-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.18);
-    }
-
-    .progress-dot.complete {
-      background: #d8b166;
-      box-shadow: 0 0 12px rgba(216,177,102,.4);
-    }
-
-    .code {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 35px 0;
-    }
-
-    .digit {
-      width: clamp(57px, 15vw, 82px);
-      padding: 18px 0;
-      border: 1px solid rgba(216,177,102,.38);
-      border-radius: 14px;
-      color: #f4d99c;
-      background: rgba(216,177,102,.06);
-      font-family: Arial, sans-serif;
-      font-size: clamp(34px, 8vw, 52px);
-    }
-
-    .final-message {
-      margin-top: 20px;
-      font-size: clamp(25px, 6vw, 38px);
-    }
-
-    .test-note {
-      position: fixed;
-      right: 12px;
-      bottom: 12px;
-      z-index: 10;
-      padding: 8px 12px;
-      border-radius: 8px;
-      color: rgba(255,255,255,.5);
-      background: rgba(0,0,0,.25);
-      font: 10px Arial, sans-serif;
-    }
-
-    @media (max-width: 600px) {
       .card {
-        padding: 42px 18px;
-        border-radius: 22px;
+        border-radius: 20px;
       }
 
-      .countdown {
-        gap: 6px;
-      }
-
-      .time-box {
-        padding: 17px 3px;
-      }
-
-      .answer-area {
+      .input-row {
         flex-direction: column;
       }
 
-      .submit-answer {
+      button {
         width: 100%;
       }
     }
@@ -328,338 +286,456 @@
 </head>
 
 <body>
-  <div class="stars"></div>
-  <div id="snow"></div>
+  <main>
+    <!-- Opening code-word riddle -->
+    <section id="gate" class="card">
+      <div class="eyebrow">For Mel</div>
 
-  <main class="page">
+      <h1>Something is waiting.</h1>
 
-    <!-- COUNTDOWN SCREEN -->
-    <section class="card" id="countdownScreen">
-      <div class="small-title">For Mel</div>
-
-      <h1>Something is waiting for you.</h1>
-
-      <p class="subtitle">
-        Not yet. Some things are worth waiting for.
+      <p class="intro">
+        There is no date to wait for anymore. Only a word.
       </p>
 
-      <div class="countdown">
-        <div class="time-box">
-          <span class="number" id="days">00</span>
-          <span class="label">Days</span>
-        </div>
+      <div class="rule"></div>
 
-        <div class="time-box">
-          <span class="number" id="hours">00</span>
-          <span class="label">Hours</span>
-        </div>
+      <p class="riddle">I am not the thought, but the instant it lands.
+I arrive without footsteps and vanish if planned.
 
-        <div class="time-box">
-          <span class="number" id="minutes">00</span>
-          <span class="label">Minutes</span>
-        </div>
+I begin with the breath before speech can appear,
+and end with the same breath reflected back near.
 
-        <div class="time-box">
-          <span class="number" id="seconds">00</span>
-          <span class="label">Seconds</span>
-        </div>
-      </div>
+Three letters contain me. Read forward or flee;
+turn me around and I still remain me.
 
-      <p class="date">24 DECEMBER · 14:00 · BERLIN</p>
+I am spoken when darkness suddenly makes sense.
+What am I?</p>
 
-      <span class="heart">♥</span>
-    </section>
-
-
-    <!-- CHRISTMAS / START SCREEN -->
-    <section class="card hidden" id="startScreen">
-      <div class="small-title">24 December</div>
-
-      <h1>Merry Christmas, Mel ❤️</h1>
-
-      <p class="subtitle">
-        Your present is waiting for you, but there's one small problem.
-        It's locked.
-        <br><br>
-        Four riddles stand between you and the code.
-      </p>
-
-      <button onclick="startRiddles()">Begin</button>
-    </section>
-
-
-    <!-- RIDDLE SCREEN -->
-    <section class="card hidden" id="riddleScreen">
-      <div class="riddle-number" id="riddleNumber">Riddle 1 of 4</div>
-
-      <div class="riddle-text" id="riddleText"></div>
-
-      <div class="answer-area">
+      <div class="input-row">
         <input
-          id="answerInput"
-          type="text"
+          id="gateAnswer"
           autocomplete="off"
-          placeholder="Your answer..."
-        />
-        <button class="submit-answer" onclick="checkAnswer()">Unlock</button>
+          autocapitalize="none"
+          placeholder="The word…"
+        >
+
+        <button onclick="checkGate()">
+          Awaken
+        </button>
       </div>
 
-      <div class="feedback" id="feedback"></div>
-
-      <div class="progress">
-        <div class="progress-dot" id="dot0"></div>
-        <div class="progress-dot" id="dot1"></div>
-        <div class="progress-dot" id="dot2"></div>
-        <div class="progress-dot" id="dot3"></div>
-      </div>
+      <div
+        id="gateMessage"
+        class="message"
+        aria-live="polite"
+      ></div>
     </section>
 
+    <!-- Sequential riddles -->
+    <section id="game" class="card hidden">
+      <div class="progress" id="progress"></div>
 
-    <!-- FINAL SCREEN -->
-    <section class="card hidden" id="finalScreen">
-      <div class="small-title">You did it</div>
-
-      <h1>The code is</h1>
-
-      <div class="code">
-        <div class="digit">4</div>
-        <div class="digit">4</div>
-        <div class="digit">0</div>
-        <div class="digit">0</div>
+      <div class="eyebrow" id="riddleCount">
+        Riddle 1 of 4
       </div>
 
-      <div class="final-message">
-        Go find your present ❤️
+      <h2 id="riddleTitle"></h2>
+
+      <p id="riddleText" class="riddle"></p>
+
+      <div class="input-row">
+        <input
+          id="riddleAnswer"
+          autocomplete="off"
+          autocapitalize="none"
+          placeholder="Your answer…"
+        >
+
+        <button onclick="checkRiddle()">
+          Unlock
+        </button>
       </div>
+
+      <div
+        id="riddleMessage"
+        class="message"
+        aria-live="polite"
+      ></div>
     </section>
 
+    <!-- All riddles and final code -->
+    <section id="finale" class="card hidden">
+      <div class="eyebrow">The last lock</div>
+
+      <h2>Now put everything together.</h2>
+
+      <p class="intro">
+        You passed all four riddles. Read them again, follow the
+        small calculations, and enter the four digits in order.
+      </p>
+
+      <div id="allRiddles" class="all-riddles"></div>
+
+      <div class="input-row">
+        <input
+          id="finalCode"
+          class="code-input"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="••••"
+        >
+
+        <button onclick="checkFinalCode()">
+          Open
+        </button>
+      </div>
+
+      <div
+        id="finalMessage"
+        class="message"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <!-- Final message -->
+    <section
+      id="ending"
+      class="card hidden"
+      style="text-align: center"
+    >
+      <div class="eyebrow">You found it</div>
+
+      <h1>4400</h1>
+
+      <p>
+        Go find your present
+        <span class="heart">❤️</span>
+      </p>
+
+      <p class="tiny">
+        Merry Christmas, Mel.
+      </p>
+    </section>
   </main>
-
 
   <script>
     /*
-    ============================================================
-    CHRISTMAS UNLOCK TIME
-    ============================================================
+      The correct answers are stored as SHA-256 hashes rather than
+      readable words.
 
-    24 December 2026 at 14:00 in Berlin.
-
-    Berlin is UTC+1 on 24 December (CET), therefore:
-    14:00 Berlin = 13:00 UTC.
+      Code word: aha
+      Riddle 1: canastra rose
+      Riddle 2: two
+      Riddle 3: three
+      Riddle 4: zero
+      Final code: 4400
     */
 
-    const unlockTime = new Date("2026-12-24T13:00:00Z").getTime();
+    const HASHES = {
+      gate:
+        "14a63bfbab302433a0a24fd42c3e70a40e5db7b512c20bd2a0d4f0e70b7fafcc",
 
-
-    /*
-    ============================================================
-    TEMPORARY RIDDLES
-
-    We will replace these later with the real personal riddles.
-
-    Change:
-      question: "..."
-      answers: ["..."]
-
-    Multiple accepted answers can be added if needed.
-    ============================================================
-    */
+      final:
+        "b2b90fb903eaeac52b2370cf3ca42eb89aeb74ecab14342cdb36a69a6f567be2"
+    };
 
     const riddles = [
       {
-        question: "RIDDLE 1 PLACEHOLDER — Our first riddle will go here.",
-        answers: ["test1"]
+        title: "Where it began",
+
+        text: `Where roses grew beneath the name,
+one quiet move began our flame.
+The first word holds eight letters true,
+the second holds just half that few.
+
+Name the place before you calculate:
+take the smaller from the greater.`,
+
+        answerHash:
+          "7f879221017d0a6b318c01ec701eca98f9709e0ca26f75ef048abd9f5029db94"
       },
+
       {
-        question: "RIDDLE 2 PLACEHOLDER — Our second riddle will go here.",
-        answers: ["test2"]
+        title: "Where we will return",
+
+        text: `Once beneath the summer sun,
+our first Japan adventure done.
+Next we return when winter is near,
+the opposite season of the year.
+
+Count the seasons from warm to cold.
+What small number must be squared, as told?`,
+
+        answerHash:
+          "3fc4ccfe745870e2c0d99f71f30ff0656c8d6dfc9cce156ca2d9a95ec8b74e5f"
       },
+
       {
-        question: "RIDDLE 3 PLACEHOLDER — Our third riddle will go here.",
-        answers: ["test3"]
+        title: "Beneath the Patagonian sky",
+
+        text: `Across the wind, beneath the blue,
+a distant lagoon awaited two.
+Its Spanish name contains the key;
+the final word reveals it to me.
+
+Write that number in English.
+Later, subtract it from itself.`,
+
+        answerHash:
+          "8b5b9db0c13db24256c829aa364aa90c6d2e3b2b66be9f3f5b84fce4f8e2c20a"
       },
+
       {
-        question: "RIDDLE 4 PLACEHOLDER — Our final riddle will go here.",
-        answers: ["test4"]
+        title: "The impossible calculation",
+
+        text: `The last answer is not a place,
+but something time cannot erase.
+Take all our love, both yours and mine,
+and make it face the final divide.
+
+Which number makes the answer refuse
+all finite endings we could choose?`,
+
+        answerHash:
+          "f9194e73f9e9456d2c5300974b6a74b5666495654d85594eadb5f991b5a72c4e"
       }
     ];
 
+    let current = 0;
 
-    let currentRiddle = 0;
-
-    const countdownScreen = document.getElementById("countdownScreen");
-    const startScreen = document.getElementById("startScreen");
-    const riddleScreen = document.getElementById("riddleScreen");
-    const finalScreen = document.getElementById("finalScreen");
-
-    const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
-
-    const riddleNumber = document.getElementById("riddleNumber");
-    const riddleText = document.getElementById("riddleText");
-    const answerInput = document.getElementById("answerInput");
-    const feedback = document.getElementById("feedback");
-
-
-    function updateCountdown() {
-      const now = Date.now();
-      const distance = unlockTime - now;
-
-      if (distance <= 0) {
-        countdownScreen.classList.add("hidden");
-        startScreen.classList.remove("hidden");
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
-      );
-      const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) /
-        (1000 * 60)
-      );
-      const seconds = Math.floor(
-        (distance % (1000 * 60)) /
-        1000
-      );
-
-      daysEl.textContent = String(days).padStart(2, "0");
-      hoursEl.textContent = String(hours).padStart(2, "0");
-      minutesEl.textContent = String(minutes).padStart(2, "0");
-      secondsEl.textContent = String(seconds).padStart(2, "0");
-    }
-
-
-    function startRiddles() {
-      startScreen.classList.add("hidden");
-      riddleScreen.classList.remove("hidden");
-      currentRiddle = 0;
-      showRiddle();
-    }
-
-
-    function showRiddle() {
-      riddleNumber.textContent =
-        `Riddle ${currentRiddle + 1} of ${riddles.length}`;
-
-      riddleText.textContent =
-        riddles[currentRiddle].question;
-
-      answerInput.value = "";
-      feedback.textContent = "";
-      answerInput.focus();
-
-      updateProgress();
-    }
-
-
-    function normalizeAnswer(text) {
-      return text
+    function normalise(value) {
+      return value
         .trim()
         .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+        .replace(/\s+/g, " ");
     }
 
+    async function sha256(value) {
+      const data = new TextEncoder().encode(normalise(value));
 
-    function checkAnswer() {
-      const submittedAnswer = normalizeAnswer(answerInput.value);
+      const digest = await crypto.subtle.digest(
+        "SHA-256",
+        data
+      );
 
-      const acceptedAnswers =
-        riddles[currentRiddle].answers.map(normalizeAnswer);
+      return [...new Uint8Array(digest)]
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
 
-      if (acceptedAnswers.includes(submittedAnswer)) {
+    function switchView(from, to) {
+      document
+        .getElementById(from)
+        .classList.add("hidden");
 
-        feedback.textContent = "Correct ♥";
+      document
+        .getElementById(to)
+        .classList.remove("hidden");
 
-        document
-          .getElementById(`dot${currentRiddle}`)
-          .classList.add("complete");
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    async function checkGate() {
+      const input =
+        document.getElementById("gateAnswer");
+
+      const message =
+        document.getElementById("gateMessage");
+
+      const enteredHash =
+        await sha256(input.value);
+
+      if (enteredHash === HASHES.gate) {
+        message.textContent =
+          "Aha. Now it begins.";
+
+        message.className =
+          "message success";
 
         setTimeout(() => {
-          currentRiddle++;
-
-          if (currentRiddle >= riddles.length) {
-            showFinalCode();
-          } else {
-            showRiddle();
-          }
-        }, 700);
-
+          switchView("gate", "game");
+          renderRiddle();
+        }, 650);
       } else {
-        feedback.textContent = "Not quite. Try again.";
+        message.textContent =
+          "Not the word. Read what it does, how it sounds, and how it mirrors.";
+
+        message.className =
+          "message";
+
+        input.select();
       }
     }
 
+    function renderProgress() {
+      document.getElementById("progress").innerHTML =
+        riddles
+          .map((riddle, index) => {
+            const completed =
+              index < current ? "done" : "";
 
-    function updateProgress() {
-      for (let i = 0; i < riddles.length; i++) {
-        const dot = document.getElementById(`dot${i}`);
-
-        if (i < currentRiddle) {
-          dot.classList.add("complete");
-        } else {
-          dot.classList.remove("complete");
-        }
-      }
+            return `<span class="dot ${completed}"></span>`;
+          })
+          .join("");
     }
 
+    function renderRiddle() {
+      const riddle = riddles[current];
 
-    function showFinalCode() {
-      riddleScreen.classList.add("hidden");
-      finalScreen.classList.remove("hidden");
-    }
+      document.getElementById(
+        "riddleCount"
+      ).textContent =
+        `Riddle ${current + 1} of 4`;
 
+      document.getElementById(
+        "riddleTitle"
+      ).textContent =
+        riddle.title;
 
-    /*
-    Allow Enter to submit an answer.
-    */
+      document.getElementById(
+        "riddleText"
+      ).textContent =
+        riddle.text;
 
-    answerInput.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        checkAnswer();
-      }
-    });
+      document.getElementById(
+        "riddleAnswer"
+      ).value = "";
 
+      document.getElementById(
+        "riddleMessage"
+      ).textContent = "";
 
-    /*
-    Small decorative snowfall.
-    */
-
-    function createSnowflake() {
-      const snowflake = document.createElement("div");
-
-      snowflake.className = "snowflake";
-      snowflake.textContent = "•";
-
-      snowflake.style.left =
-        Math.random() * 100 + "vw";
-
-      snowflake.style.fontSize =
-        (Math.random() * 10 + 7) + "px";
-
-      snowflake.style.opacity =
-        Math.random() * 0.5 + 0.2;
-
-      snowflake.style.animationDuration =
-        (Math.random() * 8 + 8) + "s";
-
-      document.body.appendChild(snowflake);
+      renderProgress();
 
       setTimeout(() => {
-        snowflake.remove();
-      }, 17000);
+        document
+          .getElementById("riddleAnswer")
+          .focus();
+      }, 100);
     }
 
+    async function checkRiddle() {
+      const input =
+        document.getElementById("riddleAnswer");
 
-    setInterval(createSnowflake, 450);
-    setInterval(updateCountdown, 1000);
+      const message =
+        document.getElementById("riddleMessage");
 
-    updateCountdown();
+      const enteredHash =
+        await sha256(input.value);
+
+      if (
+        enteredHash === riddles[current].answerHash
+      ) {
+        message.textContent =
+          "Correct. Keep the calculation in mind.";
+
+        message.className =
+          "message success";
+
+        current++;
+
+        setTimeout(() => {
+          if (current < riddles.length) {
+            renderRiddle();
+          } else {
+            switchView("game", "finale");
+            renderAllRiddles();
+          }
+        }, 750);
+      } else {
+        message.className =
+          "message";
+
+        message.textContent =
+          "Not quite. The memory gives the answer; the calculation gives the digit.";
+
+        input.select();
+      }
+    }
+
+    function renderAllRiddles() {
+      document.getElementById(
+        "allRiddles"
+      ).innerHTML =
+        riddles
+          .map((riddle, index) => {
+            return `
+              <div class="mini">
+                <strong>
+                  Riddle ${index + 1}: ${riddle.title}
+                </strong>
+
+                <p>${riddle.text}</p>
+              </div>
+            `;
+          })
+          .join("");
+    }
+
+    async function checkFinalCode() {
+      const input =
+        document.getElementById("finalCode");
+
+      const message =
+        document.getElementById("finalMessage");
+
+      const enteredHash =
+        await sha256(input.value);
+
+      if (enteredHash === HASHES.final) {
+        message.textContent =
+          "The lock is open.";
+
+        message.className =
+          "message success";
+
+        setTimeout(() => {
+          switchView("finale", "ending");
+        }, 650);
+      } else {
+        message.className =
+          "message";
+
+        message.textContent =
+          "Four riddles. Four calculations. Keep them in order.";
+
+        input.select();
+      }
+    }
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Enter") {
+          return;
+        }
+
+        if (
+          !document
+            .getElementById("gate")
+            .classList.contains("hidden")
+        ) {
+          checkGate();
+        } else if (
+          !document
+            .getElementById("game")
+            .classList.contains("hidden")
+        ) {
+          checkRiddle();
+        } else if (
+          !document
+            .getElementById("finale")
+            .classList.contains("hidden")
+        ) {
+          checkFinalCode();
+        }
+      }
+    );
   </script>
 </body>
 </html>
