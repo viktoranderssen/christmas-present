@@ -20,8 +20,9 @@
       --cream: #fff8e7;
       --gold: #e4bd70;
       --rose: #d98993;
+      --green: #a9d8bd;
       --muted: #b9c9ce;
-      --glass: rgba(7, 20, 29, 0.82);
+      --glass: rgba(7, 20, 29, 0.84);
       --line: rgba(228, 189, 112, 0.25);
     }
 
@@ -64,11 +65,11 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.5;
+      opacity: 0.45;
       background-image:
         radial-gradient(
           circle,
-          rgba(255, 255, 255, 0.62) 0 1px,
+          rgba(255, 255, 255, 0.6) 0 1px,
           transparent 1.4px
         ),
         radial-gradient(
@@ -81,9 +82,9 @@
     }
 
     main {
-      width: min(94%, 900px);
+      width: min(94%, 920px);
       margin: auto;
-      padding: 30px 0 60px;
+      padding: 28px 0 60px;
       position: relative;
     }
 
@@ -92,7 +93,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: clamp(22px, 5vw, 44px);
-      box-shadow: 0 21px 70px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 21px 70px rgba(0, 0, 0, 0.42);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       animation: rise 0.6s ease both;
@@ -105,18 +106,22 @@
       }
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .eyebrow {
       color: var(--gold);
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       font: 600 12px Arial, sans-serif;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0.35em 0 0.25em;
-      font-size: clamp(40px, 8vw, 70px);
+      font-size: clamp(38px, 8vw, 66px);
       font-weight: 400;
-      line-height: 1;
+      line-height: 1.05;
     }
 
     h2 {
@@ -134,20 +139,94 @@
       color: var(--muted);
     }
 
-    .riddle {
+    .story {
       white-space: pre-line;
       line-height: 1.78;
     }
 
     .rule {
       height: 1px;
-      margin: 26px 0;
+      margin: 25px 0;
       background: linear-gradient(
         90deg,
         transparent,
         var(--line),
         transparent
       );
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .dot.done {
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(228, 189, 112, 0.45);
+    }
+
+    .fragments {
+      margin: 18px 0;
+      color: var(--gold);
+      font: 700 clamp(20px, 5vw, 32px) Arial, sans-serif;
+      letter-spacing: 0.38em;
+      text-align: center;
+    }
+
+    #map {
+      width: 100%;
+      height: min(58vh, 530px);
+      min-height: 380px;
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #101820;
+      z-index: 1;
+    }
+
+    .leaflet-container {
+      font-family: Arial, sans-serif;
+    }
+
+    .leaflet-control-zoom a {
+      width: 38px !important;
+      height: 38px !important;
+      line-height: 38px !important;
+      font-size: 24px !important;
+    }
+
+    .leaflet-tooltip {
+      border: 0;
+      border-radius: 8px;
+      background: rgba(7, 20, 29, 0.92);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      font-weight: 700;
+    }
+
+    .map-instructions {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font: 14px/1.5 Arial, sans-serif;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .map-actions button {
+      flex: 1;
     }
 
     .input-row {
@@ -205,72 +284,27 @@
       min-height: 24px;
       margin: 13px 2px 0;
       color: var(--rose);
-      font: 15px Arial, sans-serif;
+      font: 15px/1.5 Arial, sans-serif;
     }
 
-    .success {
-      color: #a9d8bd;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .progress {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .dot.done {
-      background: var(--gold);
-      box-shadow: 0 0 12px rgba(228, 189, 112, 0.45);
-    }
-
-    #map {
-      height: min(55vh, 500px);
-      min-height: 360px;
-      margin-top: 20px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      background: #d9e3df;
-    }
-
-    .leaflet-container {
-      font-family: Arial, sans-serif;
-    }
-
-    .map-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .map-actions button {
-      flex: 1;
-    }
-
-    .fragments {
-      margin: 18px 0;
-      color: var(--gold);
-      font: 700 clamp(20px, 5vw, 32px) Arial, sans-serif;
-      letter-spacing: 0.38em;
+    .message.success {
+      color: var(--green);
     }
 
     .hint {
+      margin-top: 14px;
       padding: 14px 16px;
       border-left: 3px solid var(--gold);
+      border-radius: 4px;
       background: rgba(228, 189, 112, 0.07);
       color: var(--muted);
       font: 15px/1.5 Arial, sans-serif;
+    }
+
+    .code-input {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.45em;
     }
 
     .all-riddles {
@@ -299,10 +333,8 @@
       white-space: pre-line;
     }
 
-    .code-input {
-      text-align: center;
-      font-size: 24px;
-      letter-spacing: 0.45em;
+    .heart {
+      color: var(--rose);
     }
 
     .tiny {
@@ -310,13 +342,9 @@
       font: 13px/1.6 Arial, sans-serif;
     }
 
-    .heart {
-      color: var(--rose);
-    }
-
     @media (max-width: 600px) {
       main {
-        padding: 18px 0 36px;
+        padding: 16px 0 36px;
       }
 
       .card {
@@ -333,7 +361,8 @@
       }
 
       #map {
-        min-height: 330px;
+        min-height: 360px;
+        height: 54vh;
       }
 
       .fragments {
@@ -345,62 +374,40 @@
 
 <body>
   <main>
-    <!-- Opening riddle -->
-    <section id="gate" class="card">
-      <div class="eyebrow">For Mel</div>
+    <!-- MAP JOURNEY: FIRST SCREEN -->
+    <section id="journey" class="card">
+      <div class="eyebrow">For Mel · The Journey North</div>
 
-      <h1>Something is waiting.</h1>
+      <h1>Find where the story leads.</h1>
 
       <p class="intro">
-        There is no date to wait for anymore. Only a word.
+        Seven chapters are hidden across the world. Read each story,
+        place one pin on the satellite map, zoom close enough to be
+        certain, and confirm the destination. Every correct place
+        reveals one letter.
       </p>
 
       <div class="rule"></div>
 
-      <p class="riddle">Three from the north made paper breathe,
-then asked the world to follow their lead.
-They hunted both high and low for a sign,
-while one of the three caught an earlier heart than mine.
-
-Their name is the sound when the hidden turns clear,
-a spark of discovery suddenly heard.
-But the name is not what you must enter here:
-
-What kind of word is their name?</p>
-
-      <div class="input-row">
-        <input
-          id="gateAnswer"
-          type="text"
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck="false"
-          placeholder="The word…"
-        >
-
-        <button type="button" onclick="checkGate()">
-          Awaken
-        </button>
-      </div>
-
-      <div id="gateMessage" class="message"></div>
-    </section>
-
-    <!-- Map journey -->
-    <section id="journey" class="card hidden">
       <div id="mapProgress" class="progress"></div>
 
       <div id="chapterCount" class="eyebrow"></div>
 
       <h2 id="chapterTitle"></h2>
 
-      <p id="chapterText" class="riddle"></p>
+      <p id="chapterText" class="story"></p>
 
       <div id="fragments" class="fragments">
         _ _ _ _ _ _ _
       </div>
 
       <div id="map"></div>
+
+      <p class="map-instructions">
+        Use the + and − buttons, the mouse wheel, or pinch with two
+        fingers to zoom. Click or tap the map to place the red pin.
+        Click elsewhere to move it.
+      </p>
 
       <div class="map-actions">
         <button
@@ -424,7 +431,7 @@ What kind of word is their name?</p>
       <div id="mapHint" class="hint hidden"></div>
     </section>
 
-    <!-- Permission code after map -->
+    <!-- PERMISSION CODE AFTER MAP -->
     <section id="permission" class="card hidden">
       <div class="eyebrow">Permission required</div>
 
@@ -454,7 +461,7 @@ What kind of word is their name?</p>
       <div id="permissionMessage" class="message"></div>
     </section>
 
-    <!-- Lapland answer -->
+    <!-- LAPLAND ANSWER -->
     <section id="laplandGate" class="card hidden">
       <div class="eyebrow">The final destination</div>
 
@@ -487,7 +494,7 @@ What kind of word is their name?</p>
       <div id="laplandMessage" class="message"></div>
     </section>
 
-    <!-- Four personal riddles -->
+    <!-- FOUR PERSONAL RIDDLES -->
     <section id="game" class="card hidden">
       <div id="riddleProgress" class="progress"></div>
 
@@ -495,7 +502,7 @@ What kind of word is their name?</p>
 
       <h2 id="riddleTitle"></h2>
 
-      <p id="riddleText" class="riddle"></p>
+      <p id="riddleText" class="story"></p>
 
       <div class="input-row">
         <input
@@ -515,7 +522,7 @@ What kind of word is their name?</p>
       <div id="riddleMessage" class="message"></div>
     </section>
 
-    <!-- Final code -->
+    <!-- FINAL CODE -->
     <section id="finale" class="card hidden">
       <div class="eyebrow">The last lock</div>
 
@@ -547,7 +554,7 @@ What kind of word is their name?</p>
       <div id="finalMessage" class="message"></div>
     </section>
 
-    <!-- Finish -->
+    <!-- ENDING -->
     <section
       id="ending"
       class="card hidden"
@@ -601,15 +608,15 @@ What kind of word is their name?</p>
         ],
 
         hint:
-          "The silent soldiers were made to guard an emperor after death.",
+          "The silent soldiers were created to guard an emperor after death.",
 
-        text: `The first page begins beneath a sky illuminated by hundreds of small red suns.
+        text: `The first page was written in a kingdom where red suns are hung by human hands.
 
-A long creature dances through the streets without possessing a single bone. Beyond it waits an army that has never fought and cannot breathe. Thousands stand beneath the earth, every face different, all serving an emperor dead for more than two thousand years.
+A creature with no bones moves through the streets on many borrowed legs. Beneath fields far inland, an emperor still commands thousands who cannot breathe. No two faces are the same, yet none has ever spoken.
 
-Farther away, a stone serpent crosses mountains and repeatedly disappears beyond the horizon. At dinner, the table turns although nobody moves it.
+Across northern mountains, a stone spine rises and falls beyond sight. It was built less like a road than a warning. At the evening table, every dish travels in a circle while the guests remain still.
 
-Find the country in which these memories belong.`
+The traveller does not ask for a city. Place the first pin anywhere within the country that binds these memories together.`
       },
 
       {
@@ -816,36 +823,6 @@ all finite endings we could choose?`
       });
     }
 
-    function checkGate() {
-      const input =
-        document.getElementById("gateAnswer");
-
-      const message =
-        document.getElementById("gateMessage");
-
-      if (normalise(input.value) === "interjection") {
-        message.textContent =
-          "Correct. A-ha was the key, and aha is an interjection.";
-
-        message.className =
-          "message success";
-
-        setTimeout(() => {
-          show("gate", "journey");
-          initMap();
-          renderChapter();
-        }, 500);
-      } else {
-        message.textContent =
-          "Not quite. First find the trio, then classify their name as a word.";
-
-        message.className =
-          "message";
-
-        input.select();
-      }
-    }
-
     function initMap() {
       if (map) {
         map.invalidateSize();
@@ -854,15 +831,22 @@ all finite endings we could choose?`
 
       map = L.map("map", {
         worldCopyJump: true,
-        minZoom: 2
+        minZoom: 2,
+        maxZoom: 18,
+        zoomControl: true,
+        scrollWheelZoom: true,
+        doubleClickZoom: true,
+        touchZoom: true,
+        boxZoom: true,
+        keyboard: true
       }).setView([18, 0], 2);
 
       L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         {
           maxZoom: 18,
           attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            "Tiles &copy; Esri and imagery providers"
         }
       ).addTo(map);
 
@@ -872,19 +856,36 @@ all finite endings we could choose?`
         if (mapMarker) {
           mapMarker.setLatLng(event.latlng);
         } else {
-          mapMarker =
-            L.marker(event.latlng).addTo(map);
+          mapMarker = L.circleMarker(
+            event.latlng,
+            {
+              radius: 10,
+              color: "#ffffff",
+              weight: 3,
+              fillColor: "#ff3158",
+              fillOpacity: 1
+            }
+          ).addTo(map);
+
+          mapMarker.bindTooltip(
+            "Your pin",
+            {
+              permanent: true,
+              direction: "top",
+              offset: [0, -10]
+            }
+          );
         }
 
         document.getElementById(
           "mapMessage"
         ).textContent =
-          "Pin placed. Confirm when ready.";
+          "Pin placed. Zoom in if needed, then confirm the destination.";
       });
 
       setTimeout(() => {
         map.invalidateSize();
-      }, 150);
+      }, 200);
     }
 
     function renderChapter() {
@@ -922,7 +923,7 @@ all finite endings we could choose?`
         "mapProgress"
       ).innerHTML =
         chapters
-          .map((item, index) => {
+          .map((chapterItem, index) => {
             const completed =
               index < mapStage ? "done" : "";
 
@@ -934,9 +935,9 @@ all finite endings we could choose?`
         "fragments"
       ).textContent =
         chapters
-          .map((item, index) => {
+          .map((chapterItem, index) => {
             return index < mapStage
-              ? item.letter
+              ? chapterItem.letter
               : "_";
           })
           .join(" ");
@@ -967,7 +968,7 @@ all finite endings we could choose?`
       document.getElementById(
         "mapMessage"
       ).textContent =
-        "Pin removed.";
+        "Pin removed. Click or tap the map to place a new pin.";
     }
 
     function insidePolygon(point, polygon) {
@@ -1064,6 +1065,9 @@ all finite endings we could choose?`
         message.textContent =
           "Place a pin before confirming.";
 
+        message.className =
+          "message";
+
         return;
       }
 
@@ -1075,7 +1079,7 @@ all finite endings we could choose?`
 
         if (result.needsZoom) {
           message.textContent =
-            "You may have found the area, but the journey demands greater precision. Zoom closer.";
+            "The area may be correct, but the map is not close enough. Zoom farther in before confirming.";
         } else {
           message.textContent =
             "The pin has landed, but not where the story leads.";
@@ -1106,11 +1110,6 @@ all finite endings we could choose?`
         if (mapStage < chapters.length) {
           renderChapter();
         } else {
-          document.getElementById(
-            "fragments"
-          ).textContent =
-            "L A P L A N D";
-
           show("journey", "permission");
 
           document
@@ -1212,7 +1211,7 @@ all finite endings we could choose?`
         "riddleProgress"
       ).innerHTML =
         riddles
-          .map((item, index) => {
+          .map((riddleItem, index) => {
             const completed =
               index < riddleStage ? "done" : "";
 
@@ -1314,6 +1313,14 @@ all finite endings we could choose?`
       }
     }
 
+    window.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        initMap();
+        renderChapter();
+      }
+    );
+
     document.addEventListener(
       "keydown",
       (event) => {
@@ -1322,7 +1329,6 @@ all finite endings we could choose?`
         }
 
         const steps = [
-          ["gate", checkGate],
           ["journey", confirmDestination],
           ["permission", checkPermission],
           ["laplandGate", checkLapland],
