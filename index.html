@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#07141d">
   <title>For Mel ❤️</title>
 
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ3ynhBLw8r2kMZbMZ4vKp/c1lZq+MM="
+    crossorigin=""
+  >
+
   <style>
     :root {
       --night: #07141d;
@@ -14,7 +21,7 @@
       --gold: #e4bd70;
       --rose: #d98993;
       --muted: #b9c9ce;
-      --glass: rgba(7, 20, 29, 0.72);
+      --glass: rgba(7, 20, 29, 0.82);
       --line: rgba(228, 189, 112, 0.25);
     }
 
@@ -74,9 +81,9 @@
     }
 
     main {
-      width: min(92%, 760px);
+      width: min(94%, 900px);
       margin: auto;
-      padding: 48px 0 70px;
+      padding: 30px 0 60px;
       position: relative;
     }
 
@@ -84,11 +91,11 @@
       background: var(--glass);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: clamp(24px, 5vw, 48px);
+      padding: clamp(22px, 5vw, 44px);
       box-shadow: 0 21px 70px rgba(0, 0, 0, 0.4);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      animation: rise 0.75s ease both;
+      animation: rise 0.6s ease both;
     }
 
     @keyframes rise {
@@ -100,27 +107,27 @@
 
     .eyebrow {
       color: var(--gold);
-      letter-spacing: 0.25em;
+      letter-spacing: 0.24em;
       font: 600 12px Arial, sans-serif;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0.35em 0 0.25em;
-      font-size: clamp(40px, 9vw, 72px);
+      font-size: clamp(40px, 8vw, 70px);
       font-weight: 400;
       line-height: 1;
     }
 
     h2 {
       margin: 0.35em 0 0.6em;
-      font-size: clamp(28px, 6vw, 42px);
+      font-size: clamp(27px, 5vw, 42px);
       font-weight: 400;
     }
 
     p {
-      font-size: clamp(17px, 3.8vw, 20px);
-      line-height: 1.72;
+      font-size: clamp(16px, 3.4vw, 19px);
+      line-height: 1.65;
     }
 
     .intro {
@@ -129,13 +136,12 @@
 
     .riddle {
       white-space: pre-line;
-      line-height: 1.85;
-      font-size: clamp(18px, 4vw, 21px);
+      line-height: 1.78;
     }
 
     .rule {
       height: 1px;
-      margin: 28px 0;
+      margin: 26px 0;
       background: linear-gradient(
         90deg,
         transparent,
@@ -147,7 +153,7 @@
     .input-row {
       display: flex;
       gap: 10px;
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     input {
@@ -174,12 +180,12 @@
     button {
       border: 0;
       border-radius: 14px;
-      padding: 15px 20px;
+      padding: 14px 19px;
       cursor: pointer;
       color: #182026;
       background: linear-gradient(135deg, #f3d89e, var(--gold));
-      font: 700 14px Arial, sans-serif;
-      letter-spacing: 0.06em;
+      font: 700 13px Arial, sans-serif;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: transform 0.2s, filter 0.2s;
     }
@@ -189,9 +195,15 @@
       filter: brightness(1.05);
     }
 
+    button.secondary {
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+    }
+
     .message {
       min-height: 24px;
-      margin: 14px 2px 0;
+      margin: 13px 2px 0;
       color: var(--rose);
       font: 15px Arial, sans-serif;
     }
@@ -200,10 +212,14 @@
       color: #a9d8bd;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .progress {
       display: flex;
       gap: 8px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .dot {
@@ -218,14 +234,53 @@
       box-shadow: 0 0 12px rgba(228, 189, 112, 0.45);
     }
 
+    #map {
+      height: min(55vh, 500px);
+      min-height: 360px;
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #d9e3df;
+    }
+
+    .leaflet-container {
+      font-family: Arial, sans-serif;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .map-actions button {
+      flex: 1;
+    }
+
+    .fragments {
+      margin: 18px 0;
+      color: var(--gold);
+      font: 700 clamp(20px, 5vw, 32px) Arial, sans-serif;
+      letter-spacing: 0.38em;
+    }
+
+    .hint {
+      padding: 14px 16px;
+      border-left: 3px solid var(--gold);
+      background: rgba(228, 189, 112, 0.07);
+      color: var(--muted);
+      font: 15px/1.5 Arial, sans-serif;
+    }
+
     .all-riddles {
       display: grid;
-      gap: 15px;
-      margin: 28px 0;
+      gap: 14px;
+      margin: 24px 0;
     }
 
     .mini {
-      padding: 18px;
+      padding: 17px;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.035);
@@ -234,26 +289,20 @@
     .mini strong {
       color: var(--gold);
       font: 700 12px Arial, sans-serif;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .mini p {
-      margin: 9px 0 0;
+      margin: 8px 0 0;
       font-size: 16px;
-      line-height: 1.55;
       white-space: pre-line;
     }
 
     .code-input {
-      letter-spacing: 0.5em;
       text-align: center;
-      font-size: 25px;
-      padding-left: calc(16px + 0.5em);
-    }
-
-    .heart {
-      color: var(--rose);
+      font-size: 24px;
+      letter-spacing: 0.45em;
     }
 
     .tiny {
@@ -261,25 +310,34 @@
       font: 13px/1.6 Arial, sans-serif;
     }
 
-    .hidden {
-      display: none !important;
+    .heart {
+      color: var(--rose);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       main {
-        padding: 24px 0 42px;
+        padding: 18px 0 36px;
       }
 
       .card {
-        border-radius: 20px;
+        border-radius: 18px;
       }
 
-      .input-row {
+      .input-row,
+      .map-actions {
         flex-direction: column;
       }
 
       button {
         width: 100%;
+      }
+
+      #map {
+        min-height: 330px;
+      }
+
+      .fragments {
+        letter-spacing: 0.24em;
       }
     }
   </style>
@@ -287,8 +345,7 @@
 
 <body>
   <main>
-
-    <!-- OPENING RIDDLE -->
+    <!-- Opening a-ha riddle -->
     <section id="gate" class="card">
       <div class="eyebrow">For Mel</div>
 
@@ -326,14 +383,10 @@ What kind of word is their name?</p>
         </button>
       </div>
 
-      <div
-        id="gateMessage"
-        class="message"
-        aria-live="polite"
-      ></div>
+      <div id="gateMessage" class="message"></div>
     </section>
 
-    <!-- PERMISSION SCREEN -->
+    <!-- Permission code -->
     <section id="permission" class="card hidden">
       <div class="eyebrow">Permission required</div>
 
@@ -344,8 +397,6 @@ What kind of word is their name?</p>
         Ask Viktor for permission to continue.
       </p>
 
-      <div class="rule"></div>
-
       <div class="input-row">
         <input
           id="permissionCode"
@@ -354,7 +405,6 @@ What kind of word is their name?</p>
           inputmode="numeric"
           maxlength="4"
           autocomplete="off"
-          spellcheck="false"
           placeholder="••••"
         >
 
@@ -363,20 +413,85 @@ What kind of word is their name?</p>
         </button>
       </div>
 
-      <div
-        id="permissionMessage"
-        class="message"
-        aria-live="polite"
-      ></div>
+      <div id="permissionMessage" class="message"></div>
     </section>
 
-    <!-- RIDDLES 1–4 -->
-    <section id="game" class="card hidden">
-      <div id="progress" class="progress"></div>
+    <!-- Interactive map journey -->
+    <section id="journey" class="card hidden">
+      <div id="mapProgress" class="progress"></div>
 
-      <div id="riddleCount" class="eyebrow">
-        Riddle 1 of 4
+      <div id="chapterCount" class="eyebrow"></div>
+
+      <h2 id="chapterTitle"></h2>
+
+      <p id="chapterText" class="riddle"></p>
+
+      <div id="fragments" class="fragments">
+        _ _ _ _ _ _ _
       </div>
+
+      <div id="map"></div>
+
+      <div class="map-actions">
+        <button
+          type="button"
+          class="secondary"
+          onclick="resetPin()"
+        >
+          Reset pin
+        </button>
+
+        <button
+          type="button"
+          onclick="confirmDestination()"
+        >
+          Confirm destination
+        </button>
+      </div>
+
+      <div id="mapMessage" class="message"></div>
+
+      <div id="mapHint" class="hint hidden"></div>
+    </section>
+
+    <!-- Lapland answer -->
+    <section id="laplandGate" class="card hidden">
+      <div class="eyebrow">The route is complete</div>
+
+      <h2>Seven places. Seven fragments.</h2>
+
+      <p class="intro">
+        The fragments do not name anywhere you already marked.
+        They name where the journey is asking us to go.
+      </p>
+
+      <div class="fragments">
+        L A P L A N D
+      </div>
+
+      <div class="input-row">
+        <input
+          id="laplandAnswer"
+          type="text"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Final destination…"
+        >
+
+        <button type="button" onclick="checkLapland()">
+          Continue
+        </button>
+      </div>
+
+      <div id="laplandMessage" class="message"></div>
+    </section>
+
+    <!-- Four personal riddles -->
+    <section id="game" class="card hidden">
+      <div id="riddleProgress" class="progress"></div>
+
+      <div id="riddleCount" class="eyebrow"></div>
 
       <h2 id="riddleTitle"></h2>
 
@@ -397,22 +512,18 @@ What kind of word is their name?</p>
         </button>
       </div>
 
-      <div
-        id="riddleMessage"
-        class="message"
-        aria-live="polite"
-      ></div>
+      <div id="riddleMessage" class="message"></div>
     </section>
 
-    <!-- FINAL CODE SCREEN -->
+    <!-- Final code -->
     <section id="finale" class="card hidden">
       <div class="eyebrow">The last lock</div>
 
       <h2>Now put everything together.</h2>
 
       <p class="intro">
-        You passed all four riddles. Read them again, follow the
-        small calculations, and enter the four digits in order.
+        Read the four riddles again, follow the calculations,
+        and enter the digits in order.
       </p>
 
       <div id="allRiddles" class="all-riddles"></div>
@@ -433,14 +544,10 @@ What kind of word is their name?</p>
         </button>
       </div>
 
-      <div
-        id="finalMessage"
-        class="message"
-        aria-live="polite"
-      ></div>
+      <div id="finalMessage" class="message"></div>
     </section>
 
-    <!-- ENDING -->
+    <!-- Finish -->
     <section
       id="ending"
       class="card hidden"
@@ -459,13 +566,177 @@ What kind of word is their name?</p>
         Merry Christmas, Mel.
       </p>
     </section>
-
   </main>
 
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
   <script>
+    const chapters = [
+      {
+        title: "The Sleeping Army",
+        letter: "L",
+        type: "polygon",
+        minZoom: 4,
+
+        polygon: [
+          [53.5, 73.5],
+          [49, 87],
+          [47, 97],
+          [50, 119],
+          [53, 132],
+          [47, 135],
+          [41, 124],
+          [39, 122],
+          [35, 122],
+          [29, 121],
+          [21, 109],
+          [22, 99],
+          [28, 92],
+          [33, 80],
+          [41, 74]
+        ],
+
+        hint:
+          "The silent soldiers were made to guard an emperor after death.",
+
+        text: `The first page begins beneath a sky illuminated by hundreds of small red suns.
+
+A long creature dances through the streets without possessing a single bone. Beyond it waits an army that has never fought and cannot breathe. Thousands stand beneath the earth, every face different, all serving an emperor dead for more than two thousand years.
+
+Farther away, a stone serpent crosses mountains and repeatedly disappears beyond the horizon. At dinner, the table turns although nobody moves it.
+
+Find the country in which these memories belong.`
+      },
+
+      {
+        title: "The Town That Welcomes the Sea",
+        letter: "A",
+        lat: -23.2208,
+        lng: -44.7176,
+        radius: 18,
+        minZoom: 10,
+
+        hint:
+          "The old port lies between Rio de Janeiro and São Paulo, where the Caminho do Ouro reaches the sea.",
+
+        text: `Across an ocean, the traveller reaches a town where walking requires attention.
+
+Unequal stones reflect white walls, painted shutters and balconies that remember another continent. Mountains rise behind the houses; an island-filled bay waits before them.
+
+At certain hours the sea enters the streets. It is not a disaster. The town was built to let the tide wash through and withdraw again.
+
+Once, a road from the mountains carried gold toward this harbour. Do not mark the country. Find the town.`
+      },
+
+      {
+        title: "The Mountains That Remember the Sea",
+        letter: "P",
+        lat: 46.523,
+        lng: 11.839,
+        radius: 55,
+        minZoom: 8,
+
+        hint:
+          "The pink evening light has its own name: enrosadira.",
+
+        text: `The third page begins above the clouds.
+
+Pale towers rise abruptly from green meadows, broken into walls, needles and enormous teeth. At sunset the stone burns pink and orange, then turns grey.
+
+The villages below cannot agree on one language. A road may begin beneath one name and end beneath another without crossing a visible border.
+
+Long before villages or roads, these summits lay beneath a warm ancient sea. Find the mountain region, not merely its country.`
+      },
+
+      {
+        title: "The Valley Borrowing a Name",
+        letter: "L",
+        lat: 43.4799,
+        lng: -110.7624,
+        radius: 18,
+        minZoom: 10,
+
+        hint:
+          "Search south of Grand Teton National Park and west of Yellowstone.",
+
+        text: `Winter covers the fourth page.
+
+A broad valley lies beneath sharp mountains that rise without foothills. At the nearby town, four arches built from antlers stand over a square.
+
+The place sounds as though it belongs to one person, but the name belongs first to the valley. Early trappers used one word for a valley enclosed by mountains.
+
+To the north, water erupts from the earth and immense animals cross roads without concern. Find the valley and place the pin near its central town.`
+      },
+
+      {
+        title: "Where the Road Becomes Sand",
+        letter: "A",
+        lat: -2.7956,
+        lng: -40.5142,
+        radius: 18,
+        minZoom: 10,
+
+        hint:
+          "Search Brazil’s northeastern coast, west of Fortaleza.",
+
+        text: `The road disappears before the traveller arrives.
+
+Ordinary wheels are abandoned. The remaining journey crosses pale dunes shaped continuously by wind. Yet this is not a desert: rainwater gathers between the dunes, creating temporary blue and green lagoons.
+
+Trees bow permanently in one direction. At evening, people climb one dune and face west as the sun falls toward the sea.
+
+The destination’s name is longer than the road leading to it. Find the village.`
+      },
+
+      {
+        title: "The Island of a Thousand Offerings",
+        letter: "N",
+        lat: -8.4095,
+        lng: 115.1889,
+        radius: 70,
+        minZoom: 8,
+
+        hint:
+          "Find the Indonesian island known for split temple gates, offerings and terraced rice fields.",
+
+        text: `Morning begins with smoke.
+
+Offerings of flowers, leaves, rice and incense rest outside doors and beneath statues. Gates with no walls frame mountains and clouds. Stone guardians watch while wearing patterned cloth.
+
+Inland, hills have become green steps, each holding water and reflected sky. A volcano remains present even when hidden.
+
+Find the island and place the pin upon it.`
+      },
+
+      {
+        title: "The Land Still Being Written",
+        letter: "D",
+        lat: 64.9631,
+        lng: -19.0208,
+        radius: 250,
+        minZoom: 6,
+
+        hint:
+          "Find the island of geysers, glaciers, volcanoes and black-sand beaches northwest of the United Kingdom.",
+
+        text: `The final page begins in darkness while a pale river of colour moves soundlessly overhead.
+
+Water rises from the ground already boiling. Elsewhere it erupts toward the sky. The traveller walks between two lands that are slowly separating, with the crack visible beneath each step.
+
+Black sand meets a violent sea. White ice lies on the shore like shattered glass. Fire waits beneath glaciers, and warmth is drawn from beneath the ground.
+
+This island carries the last fragment. Find it.`
+      }
+    ];
+
     const riddles = [
       {
         title: "Where it began",
+        answer: "canastra rose",
 
         text: `Where roses grew beneath the name,
 one quiet move began our flame.
@@ -473,13 +744,12 @@ The first word holds eight letters true,
 the second holds just half that few.
 
 Name the place before you calculate:
-take the smaller from the greater.`,
-
-        answer: "canastra rose"
+take the smaller from the greater.`
       },
 
       {
         title: "Where we will return",
+        answer: "two",
 
         text: `Once beneath the summer sun,
 our first Japan adventure done.
@@ -487,13 +757,12 @@ Next we return when winter is near,
 the opposite season of the year.
 
 Count the seasons from warm to cold.
-What small number must be squared, as told?`,
-
-        answer: "two"
+What small number must be squared, as told?`
       },
 
       {
         title: "Beneath the Patagonian sky",
+        answer: "three",
 
         text: `Across the wind, beneath the blue,
 a distant lagoon awaited two.
@@ -501,13 +770,12 @@ Its Spanish name contains the key;
 the final word reveals it to me.
 
 Write that number in English.
-Later, subtract it from itself.`,
-
-        answer: "three"
+Later, subtract it from itself.`
       },
 
       {
         title: "The impossible calculation",
+        answer: "zero",
 
         text: `The last answer is not a place,
 but something time cannot erase.
@@ -515,13 +783,16 @@ Take all our love, both yours and mine,
 and make it face the final divide.
 
 Which number makes the answer refuse
-all finite endings we could choose?`,
-
-        answer: "zero"
+all finite endings we could choose?`
       }
     ];
 
-    let current = 0;
+    let map;
+    let mapMarker;
+    let mapStage = 0;
+    let mapAttempts = 0;
+    let selectedLatLng = null;
+    let riddleStage = 0;
 
     function normalise(value) {
       return value
@@ -530,7 +801,7 @@ all finite endings we could choose?`,
         .replace(/\s+/g, " ");
     }
 
-    function switchView(from, to) {
+    function show(from, to) {
       document
         .getElementById(from)
         .classList.add("hidden");
@@ -560,12 +831,12 @@ all finite endings we could choose?`,
           "message success";
 
         setTimeout(() => {
-          switchView("gate", "permission");
+          show("gate", "permission");
 
           document
             .getElementById("permissionCode")
             .focus();
-        }, 650);
+        }, 500);
       } else {
         message.textContent =
           "Not quite. First find the trio, then classify their name as a word.";
@@ -586,15 +857,16 @@ all finite endings we could choose?`,
 
       if (normalise(input.value) === "5005") {
         message.textContent =
-          "Permission granted. Now the game begins.";
+          "Permission granted. The journey begins.";
 
         message.className =
           "message success";
 
         setTimeout(() => {
-          switchView("permission", "game");
-          renderRiddle();
-        }, 650);
+          show("permission", "journey");
+          initMap();
+          renderChapter();
+        }, 500);
       } else {
         message.textContent =
           "Permission has not been granted.";
@@ -606,25 +878,316 @@ all finite endings we could choose?`,
       }
     }
 
-    function renderProgress() {
-      document.getElementById("progress").innerHTML =
-        riddles
-          .map((riddle, index) => {
+    function initMap() {
+      if (map) {
+        map.invalidateSize();
+        return;
+      }
+
+      map = L.map("map", {
+        worldCopyJump: true,
+        minZoom: 2
+      }).setView([18, 0], 2);
+
+      L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          maxZoom: 18,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+      ).addTo(map);
+
+      map.on("click", (event) => {
+        selectedLatLng = event.latlng;
+
+        if (mapMarker) {
+          mapMarker.setLatLng(event.latlng);
+        } else {
+          mapMarker =
+            L.marker(event.latlng).addTo(map);
+        }
+
+        document.getElementById(
+          "mapMessage"
+        ).textContent =
+          "Pin placed. Confirm when ready.";
+      });
+
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 150);
+    }
+
+    function renderChapter() {
+      const chapter = chapters[mapStage];
+
+      document.getElementById(
+        "chapterCount"
+      ).textContent =
+        `Chapter ${mapStage + 1} of ${chapters.length}`;
+
+      document.getElementById(
+        "chapterTitle"
+      ).textContent =
+        chapter.title;
+
+      document.getElementById(
+        "chapterText"
+      ).textContent =
+        chapter.text;
+
+      document.getElementById(
+        "mapMessage"
+      ).textContent = "";
+
+      document.getElementById(
+        "mapMessage"
+      ).className = "message";
+
+      document.getElementById(
+        "mapHint"
+      ).classList.add("hidden");
+
+      document.getElementById(
+        "mapProgress"
+      ).innerHTML =
+        chapters
+          .map((item, index) => {
             const completed =
-              index < current ? "done" : "";
+              index < mapStage ? "done" : "";
 
             return `<span class="dot ${completed}"></span>`;
           })
           .join("");
+
+      document.getElementById(
+        "fragments"
+      ).textContent =
+        chapters
+          .map((item, index) => {
+            return index < mapStage
+              ? item.letter
+              : "_";
+          })
+          .join(" ");
+
+      mapAttempts = 0;
+      selectedLatLng = null;
+
+      if (mapMarker) {
+        map.removeLayer(mapMarker);
+        mapMarker = null;
+      }
+
+      map.setView([18, 0], 2);
+
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 100);
+    }
+
+    function resetPin() {
+      selectedLatLng = null;
+
+      if (mapMarker) {
+        map.removeLayer(mapMarker);
+        mapMarker = null;
+      }
+
+      document.getElementById(
+        "mapMessage"
+      ).textContent =
+        "Pin removed.";
+    }
+
+    function insidePolygon(point, polygon) {
+      let inside = false;
+
+      const x = point.lng;
+      const y = point.lat;
+
+      for (
+        let index = 0, previous = polygon.length - 1;
+        index < polygon.length;
+        previous = index++
+      ) {
+        const currentX =
+          polygon[index][1];
+
+        const currentY =
+          polygon[index][0];
+
+        const previousX =
+          polygon[previous][1];
+
+        const previousY =
+          polygon[previous][0];
+
+        const crosses =
+          ((currentY > y) !== (previousY > y)) &&
+          (
+            x <
+            (
+              (previousX - currentX) *
+              (y - currentY)
+            ) /
+            (previousY - currentY) +
+            currentX
+          );
+
+        if (crosses) {
+          inside = !inside;
+        }
+      }
+
+      return inside;
+    }
+
+    function validateDestination(chapter) {
+      if (map.getZoom() < chapter.minZoom) {
+        return {
+          correct: false,
+          needsZoom: true
+        };
+      }
+
+      if (chapter.type === "polygon") {
+        return {
+          correct:
+            insidePolygon(
+              selectedLatLng,
+              chapter.polygon
+            ),
+
+          needsZoom: false
+        };
+      }
+
+      const target =
+        L.latLng(chapter.lat, chapter.lng);
+
+      const distanceKilometres =
+        map.distance(
+          selectedLatLng,
+          target
+        ) / 1000;
+
+      return {
+        correct:
+          distanceKilometres <= chapter.radius,
+
+        needsZoom: false
+      };
+    }
+
+    function confirmDestination() {
+      const message =
+        document.getElementById("mapMessage");
+
+      const hint =
+        document.getElementById("mapHint");
+
+      const chapter =
+        chapters[mapStage];
+
+      if (!selectedLatLng) {
+        message.textContent =
+          "Place a pin before confirming.";
+
+        return;
+      }
+
+      const result =
+        validateDestination(chapter);
+
+      if (!result.correct) {
+        mapAttempts++;
+
+        if (result.needsZoom) {
+          message.textContent =
+            "You may have found the area, but the journey demands greater precision. Zoom closer.";
+        } else {
+          message.textContent =
+            "The pin has landed, but not where the story leads.";
+        }
+
+        message.className =
+          "message";
+
+        if (mapAttempts >= 3) {
+          hint.textContent =
+            chapter.hint;
+
+          hint.classList.remove("hidden");
+        }
+
+        return;
+      }
+
+      message.textContent =
+        `Destination confirmed. Fragment recovered: ${chapter.letter}`;
+
+      message.className =
+        "message success";
+
+      mapStage++;
+
+      setTimeout(() => {
+        if (mapStage < chapters.length) {
+          renderChapter();
+        } else {
+          document.getElementById(
+            "fragments"
+          ).textContent =
+            "L A P L A N D";
+
+          show("journey", "laplandGate");
+
+          document
+            .getElementById("laplandAnswer")
+            .focus();
+        }
+      }, 800);
+    }
+
+    function checkLapland() {
+      const input =
+        document.getElementById("laplandAnswer");
+
+      const message =
+        document.getElementById("laplandMessage");
+
+      if (normalise(input.value) === "lapland") {
+        message.textContent =
+          "The route is complete. One final lock remains.";
+
+        message.className =
+          "message success";
+
+        setTimeout(() => {
+          show("laplandGate", "game");
+          renderRiddle();
+        }, 500);
+      } else {
+        message.textContent =
+          "Read the seven fragments in the order travelled.";
+
+        message.className =
+          "message";
+
+        input.select();
+      }
     }
 
     function renderRiddle() {
-      const riddle = riddles[current];
+      const riddle =
+        riddles[riddleStage];
 
       document.getElementById(
         "riddleCount"
       ).textContent =
-        `Riddle ${current + 1} of 4`;
+        `Riddle ${riddleStage + 1} of ${riddles.length}`;
 
       document.getElementById(
         "riddleTitle"
@@ -644,7 +1207,17 @@ all finite endings we could choose?`,
         "riddleMessage"
       ).textContent = "";
 
-      renderProgress();
+      document.getElementById(
+        "riddleProgress"
+      ).innerHTML =
+        riddles
+          .map((item, index) => {
+            const completed =
+              index < riddleStage ? "done" : "";
+
+            return `<span class="dot ${completed}"></span>`;
+          })
+          .join("");
 
       setTimeout(() => {
         document
@@ -660,29 +1233,28 @@ all finite endings we could choose?`,
       const message =
         document.getElementById("riddleMessage");
 
-      const enteredAnswer =
-        normalise(input.value);
-
       const correctAnswer =
-        riddles[current].answer;
+        riddles[riddleStage].answer;
 
-      if (enteredAnswer === correctAnswer) {
+      if (
+        normalise(input.value) === correctAnswer
+      ) {
         message.textContent =
           "Correct. Keep the calculation in mind.";
 
         message.className =
           "message success";
 
-        current++;
+        riddleStage++;
 
         setTimeout(() => {
-          if (current < riddles.length) {
+          if (riddleStage < riddles.length) {
             renderRiddle();
           } else {
-            switchView("game", "finale");
+            show("game", "finale");
             renderAllRiddles();
           }
-        }, 750);
+        }, 600);
       } else {
         message.textContent =
           "Not quite. The memory gives the answer; the calculation gives the digit.";
@@ -728,8 +1300,8 @@ all finite endings we could choose?`,
           "message success";
 
         setTimeout(() => {
-          switchView("finale", "ending");
-        }, 650);
+          show("finale", "ending");
+        }, 500);
       } else {
         message.textContent =
           "Four riddles. Four calculations. Keep them in order.";
@@ -748,39 +1320,25 @@ all finite endings we could choose?`,
           return;
         }
 
-        if (
-          !document
-            .getElementById("gate")
-            .classList.contains("hidden")
-        ) {
-          checkGate();
-          return;
-        }
+        const steps = [
+          ["gate", checkGate],
+          ["permission", checkPermission],
+          ["journey", confirmDestination],
+          ["laplandGate", checkLapland],
+          ["game", checkRiddle],
+          ["finale", checkFinalCode]
+        ];
 
-        if (
-          !document
-            .getElementById("permission")
-            .classList.contains("hidden")
-        ) {
-          checkPermission();
-          return;
-        }
+        for (const [sectionId, action] of steps) {
+          const section =
+            document.getElementById(sectionId);
 
-        if (
-          !document
-            .getElementById("game")
-            .classList.contains("hidden")
-        ) {
-          checkRiddle();
-          return;
-        }
-
-        if (
-          !document
-            .getElementById("finale")
-            .classList.contains("hidden")
-        ) {
-          checkFinalCode();
+          if (
+            !section.classList.contains("hidden")
+          ) {
+            action();
+            break;
+          }
         }
       }
     );
