@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07141d">
+
   <title>For Mel ❤️</title>
 
   <style>
@@ -287,6 +288,7 @@
 
 <body>
   <main>
+    <!-- Opening riddle -->
     <section id="gate" class="card">
       <div class="eyebrow">For Mel</div>
 
@@ -332,6 +334,7 @@ What am I?</p>
       ></div>
     </section>
 
+    <!-- Riddles 1–4 -->
     <section id="game" class="card hidden">
       <div id="progress" class="progress"></div>
 
@@ -365,6 +368,7 @@ What am I?</p>
       ></div>
     </section>
 
+    <!-- All riddles and final code -->
     <section id="finale" class="card hidden">
       <div class="eyebrow">The last lock</div>
 
@@ -400,6 +404,7 @@ What am I?</p>
       ></div>
     </section>
 
+    <!-- Final screen -->
     <section
       id="ending"
       class="card hidden"
@@ -421,14 +426,6 @@ What am I?</p>
   </main>
 
   <script>
-    const HASHES = {
-      gate:
-        "0ca758e42f6979815a567dfb58e968579596915fe9f7c106f3300be64568bd4f",
-
-      final:
-        "936d1dafd8b1b6e7fe061b0e0bd5cf8778264d79ac315607734ca41a8fb48b48"
-    };
-
     const riddles = [
       {
         title: "Where it began",
@@ -441,8 +438,7 @@ the second holds just half that few.
 Name the place before you calculate:
 take the smaller from the greater.`,
 
-        answerHash:
-          "6f01385025932fbf02df2a642ec928712aef37db3b49ac1649c80168525bc5f9"
+        answer: "canastra rose"
       },
 
       {
@@ -456,8 +452,7 @@ the opposite season of the year.
 Count the seasons from warm to cold.
 What small number must be squared, as told?`,
 
-        answerHash:
-          "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3"
+        answer: "two"
       },
 
       {
@@ -471,8 +466,7 @@ the final word reveals it to me.
 Write that number in English.
 Later, subtract it from itself.`,
 
-        answerHash:
-          "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f"
+        answer: "three"
       },
 
       {
@@ -486,8 +480,7 @@ and make it face the final divide.
 Which number makes the answer refuse
 all finite endings we could choose?`,
 
-        answerHash:
-          "f9194e73f9e9459e3450ea10a179cdf77aafa695beecd3b9344a98d111622243"
+        answer: "zero"
       }
     ];
 
@@ -498,24 +491,6 @@ all finite endings we could choose?`,
         .trim()
         .toLowerCase()
         .replace(/\s+/g, " ");
-    }
-
-    async function sha256(value) {
-      const normalisedValue = normalise(value);
-
-      const data = new TextEncoder().encode(normalisedValue);
-
-      const digest = await crypto.subtle.digest(
-        "SHA-256",
-        data
-      );
-
-      return Array
-        .from(new Uint8Array(digest))
-        .map((byte) => {
-          return byte.toString(16).padStart(2, "0");
-        })
-        .join("");
     }
 
     function switchView(from, to) {
@@ -533,17 +508,14 @@ all finite endings we could choose?`,
       });
     }
 
-    async function checkGate() {
+    function checkGate() {
       const input =
         document.getElementById("gateAnswer");
 
       const message =
         document.getElementById("gateMessage");
 
-      const enteredHash =
-        await sha256(input.value);
-
-      if (enteredHash === HASHES.gate) {
+      if (normalise(input.value) === "aha") {
         message.textContent =
           "Aha. Now it begins.";
 
@@ -566,17 +538,15 @@ all finite endings we could choose?`,
     }
 
     function renderProgress() {
-      const progress =
-        document.getElementById("progress");
+      document.getElementById("progress").innerHTML =
+        riddles
+          .map((riddle, index) => {
+            const completed =
+              index < current ? "done" : "";
 
-      progress.innerHTML = riddles
-        .map((riddle, index) => {
-          const completed =
-            index < current ? "done" : "";
-
-          return `<span class="dot ${completed}"></span>`;
-        })
-        .join("");
+            return `<span class="dot ${completed}"></span>`;
+          })
+          .join("");
     }
 
     function renderRiddle() {
@@ -614,19 +584,20 @@ all finite endings we could choose?`,
       }, 100);
     }
 
-    async function checkRiddle() {
+    function checkRiddle() {
       const input =
         document.getElementById("riddleAnswer");
 
       const message =
         document.getElementById("riddleMessage");
 
-      const enteredHash =
-        await sha256(input.value);
+      const enteredAnswer =
+        normalise(input.value);
 
-      if (
-        enteredHash === riddles[current].answerHash
-      ) {
+      const correctAnswer =
+        riddles[current].answer;
+
+      if (enteredAnswer === correctAnswer) {
         message.textContent =
           "Correct. Keep the calculation in mind.";
 
@@ -655,35 +626,32 @@ all finite endings we could choose?`,
     }
 
     function renderAllRiddles() {
-      const allRiddles =
-        document.getElementById("allRiddles");
+      document.getElementById(
+        "allRiddles"
+      ).innerHTML =
+        riddles
+          .map((riddle, index) => {
+            return `
+              <div class="mini">
+                <strong>
+                  Riddle ${index + 1}: ${riddle.title}
+                </strong>
 
-      allRiddles.innerHTML = riddles
-        .map((riddle, index) => {
-          return `
-            <div class="mini">
-              <strong>
-                Riddle ${index + 1}: ${riddle.title}
-              </strong>
-
-              <p>${riddle.text}</p>
-            </div>
-          `;
-        })
-        .join("");
+                <p>${riddle.text}</p>
+              </div>
+            `;
+          })
+          .join("");
     }
 
-    async function checkFinalCode() {
+    function checkFinalCode() {
       const input =
         document.getElementById("finalCode");
 
       const message =
         document.getElementById("finalMessage");
 
-      const enteredHash =
-        await sha256(input.value);
-
-      if (enteredHash === HASHES.final) {
+      if (normalise(input.value) === "4400") {
         message.textContent =
           "The lock is open.";
 
