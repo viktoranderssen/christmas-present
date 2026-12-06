@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07141d">
-
-  <title>For Mel, meu amor ❤️ </title>
+  <title>For Mel ❤️</title>
 
   <style>
     :root {
@@ -288,7 +287,8 @@
 
 <body>
   <main>
-    <!-- Opening riddle -->
+
+    <!-- OPENING RIDDLE -->
     <section id="gate" class="card">
       <div class="eyebrow">For Mel</div>
 
@@ -333,7 +333,44 @@ What kind of word is their name?</p>
       ></div>
     </section>
 
-    <!-- Riddles 1–4 -->
+    <!-- PERMISSION SCREEN -->
+    <section id="permission" class="card hidden">
+      <div class="eyebrow">Permission required</div>
+
+      <h2>You found the word.</h2>
+
+      <p class="intro">
+        But this story begins only when the time is right.
+        Ask Viktor for permission to continue.
+      </p>
+
+      <div class="rule"></div>
+
+      <div class="input-row">
+        <input
+          id="permissionCode"
+          class="code-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="••••"
+        >
+
+        <button type="button" onclick="checkPermission()">
+          Begin
+        </button>
+      </div>
+
+      <div
+        id="permissionMessage"
+        class="message"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <!-- RIDDLES 1–4 -->
     <section id="game" class="card hidden">
       <div id="progress" class="progress"></div>
 
@@ -367,7 +404,7 @@ What kind of word is their name?</p>
       ></div>
     </section>
 
-    <!-- All riddles and final code -->
+    <!-- FINAL CODE SCREEN -->
     <section id="finale" class="card hidden">
       <div class="eyebrow">The last lock</div>
 
@@ -403,7 +440,7 @@ What kind of word is their name?</p>
       ></div>
     </section>
 
-    <!-- Final screen -->
+    <!-- ENDING -->
     <section
       id="ending"
       class="card hidden"
@@ -422,6 +459,7 @@ What kind of word is their name?</p>
         Merry Christmas, Mel.
       </p>
     </section>
+
   </main>
 
   <script>
@@ -516,18 +554,50 @@ all finite endings we could choose?`,
 
       if (normalise(input.value) === "interjection") {
         message.textContent =
-          "Correct. A-ha was the key, and aha is an interjection. Now it begins.";
+          "Correct. A-ha was the key, and aha is an interjection.";
 
         message.className =
           "message success";
 
         setTimeout(() => {
-          switchView("gate", "game");
-          renderRiddle();
+          switchView("gate", "permission");
+
+          document
+            .getElementById("permissionCode")
+            .focus();
         }, 650);
       } else {
         message.textContent =
           "Not quite. First find the trio, then classify their name as a word.";
+
+        message.className =
+          "message";
+
+        input.select();
+      }
+    }
+
+    function checkPermission() {
+      const input =
+        document.getElementById("permissionCode");
+
+      const message =
+        document.getElementById("permissionMessage");
+
+      if (normalise(input.value) === "5005") {
+        message.textContent =
+          "Permission granted. Now the game begins.";
+
+        message.className =
+          "message success";
+
+        setTimeout(() => {
+          switchView("permission", "game");
+          renderRiddle();
+        }, 650);
+      } else {
+        message.textContent =
+          "Permission has not been granted.";
 
         message.className =
           "message";
@@ -684,6 +754,15 @@ all finite endings we could choose?`,
             .classList.contains("hidden")
         ) {
           checkGate();
+          return;
+        }
+
+        if (
+          !document
+            .getElementById("permission")
+            .classList.contains("hidden")
+        ) {
+          checkPermission();
           return;
         }
 
