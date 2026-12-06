@@ -345,7 +345,7 @@
 
 <body>
   <main>
-    <!-- Opening a-ha riddle -->
+    <!-- Opening riddle -->
     <section id="gate" class="card">
       <div class="eyebrow">For Mel</div>
 
@@ -386,37 +386,7 @@ What kind of word is their name?</p>
       <div id="gateMessage" class="message"></div>
     </section>
 
-    <!-- Permission code -->
-    <section id="permission" class="card hidden">
-      <div class="eyebrow">Permission required</div>
-
-      <h2>You found the word.</h2>
-
-      <p class="intro">
-        But this story begins only when the time is right.
-        Ask Viktor for permission to continue.
-      </p>
-
-      <div class="input-row">
-        <input
-          id="permissionCode"
-          class="code-input"
-          type="text"
-          inputmode="numeric"
-          maxlength="4"
-          autocomplete="off"
-          placeholder="••••"
-        >
-
-        <button type="button" onclick="checkPermission()">
-          Begin
-        </button>
-      </div>
-
-      <div id="permissionMessage" class="message"></div>
-    </section>
-
-    <!-- Interactive map journey -->
+    <!-- Map journey -->
     <section id="journey" class="card hidden">
       <div id="mapProgress" class="progress"></div>
 
@@ -454,9 +424,39 @@ What kind of word is their name?</p>
       <div id="mapHint" class="hint hidden"></div>
     </section>
 
+    <!-- Permission code after map -->
+    <section id="permission" class="card hidden">
+      <div class="eyebrow">Permission required</div>
+
+      <h2>The route is complete.</h2>
+
+      <p class="intro">
+        You found all seven fragments. Before entering the final
+        destination, ask Viktor for permission to continue.
+      </p>
+
+      <div class="input-row">
+        <input
+          id="permissionCode"
+          class="code-input"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="••••"
+        >
+
+        <button type="button" onclick="checkPermission()">
+          Continue
+        </button>
+      </div>
+
+      <div id="permissionMessage" class="message"></div>
+    </section>
+
     <!-- Lapland answer -->
     <section id="laplandGate" class="card hidden">
-      <div class="eyebrow">The route is complete</div>
+      <div class="eyebrow">The final destination</div>
 
       <h2>Seven places. Seven fragments.</h2>
 
@@ -831,45 +831,13 @@ all finite endings we could choose?`
           "message success";
 
         setTimeout(() => {
-          show("gate", "permission");
-
-          document
-            .getElementById("permissionCode")
-            .focus();
-        }, 500);
-      } else {
-        message.textContent =
-          "Not quite. First find the trio, then classify their name as a word.";
-
-        message.className =
-          "message";
-
-        input.select();
-      }
-    }
-
-    function checkPermission() {
-      const input =
-        document.getElementById("permissionCode");
-
-      const message =
-        document.getElementById("permissionMessage");
-
-      if (normalise(input.value) === "5005") {
-        message.textContent =
-          "Permission granted. The journey begins.";
-
-        message.className =
-          "message success";
-
-        setTimeout(() => {
-          show("permission", "journey");
+          show("gate", "journey");
           initMap();
           renderChapter();
         }, 500);
       } else {
         message.textContent =
-          "Permission has not been granted.";
+          "Not quite. First find the trio, then classify their name as a word.";
 
         message.className =
           "message";
@@ -920,7 +888,8 @@ all finite endings we could choose?`
     }
 
     function renderChapter() {
-      const chapter = chapters[mapStage];
+      const chapter =
+        chapters[mapStage];
 
       document.getElementById(
         "chapterCount"
@@ -1142,13 +1111,45 @@ all finite endings we could choose?`
           ).textContent =
             "L A P L A N D";
 
-          show("journey", "laplandGate");
+          show("journey", "permission");
+
+          document
+            .getElementById("permissionCode")
+            .focus();
+        }
+      }, 800);
+    }
+
+    function checkPermission() {
+      const input =
+        document.getElementById("permissionCode");
+
+      const message =
+        document.getElementById("permissionMessage");
+
+      if (normalise(input.value) === "2969") {
+        message.textContent =
+          "Permission granted. Enter the destination revealed by the route.";
+
+        message.className =
+          "message success";
+
+        setTimeout(() => {
+          show("permission", "laplandGate");
 
           document
             .getElementById("laplandAnswer")
             .focus();
-        }
-      }, 800);
+        }, 500);
+      } else {
+        message.textContent =
+          "Permission has not been granted.";
+
+        message.className =
+          "message";
+
+        input.select();
+      }
     }
 
     function checkLapland() {
@@ -1322,8 +1323,8 @@ all finite endings we could choose?`
 
         const steps = [
           ["gate", checkGate],
-          ["permission", checkPermission],
           ["journey", confirmDestination],
+          ["permission", checkPermission],
           ["laplandGate", checkLapland],
           ["game", checkRiddle],
           ["finale", checkFinalCode]
